@@ -7,7 +7,10 @@
   "scripts": {
     "wake": "node wake.js",
     "wake-local": "node wake.js local",
-    "test": "node wake.js local"
+    "test": "node --test wake.test.js",
+    "test:watch": "node --test --watch wake.test.js",
+    "coverage": "c8 --reporter=text --reporter=html --reporter=lcov --lines 90 --functions 90 --branches 90 --statements 90 node --test wake.test.js",
+    "coverage:report": "c8 report"
   },
   "keywords": [
     "wake-on-lan",
@@ -20,5 +23,8 @@
   "license": "MIT",
   "engines": {
     "node": ">=16.0.0"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3"
   }
 }
